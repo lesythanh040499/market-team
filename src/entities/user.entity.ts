@@ -1,41 +1,26 @@
-import * as bcrypt from 'bcrypt';
 import { Exclude } from 'class-transformer';
 import {
   BaseEntity,
-  BeforeInsert,
-  BeforeUpdate,
   Column,
   CreateDateColumn,
-  DeleteDateColumn,
   Entity,
   PrimaryGeneratedColumn,
-  Unique,
+  UpdateDateColumn,
 } from 'typeorm';
 
 @Entity()
-@Unique(['email', 'deletedAt'])
 export class User extends BaseEntity {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
-
-  @Column()
-  email: string;
-
-  @Column({ type: 'varchar' })
-  @Exclude()
-  password: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @Column()
   name: string;
 
-  @Column({ default: true })
-  isActive: boolean;
+  @Column({ name: 'proof_image_url', type: 'text' })
+  proofImageUrl: string;
 
-  @DeleteDateColumn({
-    type: 'timestamp',
-    nullable: true,
-  })
-  deletedAt: Date;
+  @Column({ name: 'is_manage', type: 'boolean', default: true })
+  isManage: boolean;
 
   @CreateDateColumn({
     type: 'timestamp',
@@ -43,11 +28,11 @@ export class User extends BaseEntity {
     default: () => 'CURRENT_TIMESTAMP(6)',
   })
   @Exclude()
-  createdAt: Date;
+  created_at: Date;
 
-  @BeforeInsert()
-  @BeforeUpdate()
-  async hasPassword() {
-    this.password = await bcrypt.hash(this.password, 10);
-  }
+  @UpdateDateColumn({
+    type: 'timestamp',
+    nullable: true,
+  })
+  updated_at: Date;
 }
