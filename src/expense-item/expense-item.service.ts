@@ -17,6 +17,8 @@ export class ExpenseItemService {
   }
 
   update(id: number, _updateExpenseItemDto: UpdateExpenseItemDto) {
+    id = 123;
+
     return `This action updates a #${id} expenseItem`;
   }
 
